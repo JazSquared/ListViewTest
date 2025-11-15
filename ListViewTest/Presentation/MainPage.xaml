@@ -1,0 +1,46 @@
+﻿<Page x:Class="ListViewTest.Presentation.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:ListViewTest.Presentation"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:um="using:Uno.Material"
+      NavigationCacheMode="Required"
+      Background="{ThemeResource BackgroundBrush}">
+    <ScrollViewer IsTabStop="True">
+        <Grid RowDefinitions="Auto, *, *">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Select single false"
+                        Command="{Binding SelectSingleFalse}" />
+                <Button Content="Select single true"
+                        Command="{Binding SelectSingleTrue}" />
+                <Button Content="Select multiple false"
+                        Command="{Binding SelectMultipleFalse}" />
+                <Button Content="Select multiple true"
+                        Command="{Binding SelectMultipleTrue}" />
+                <Button Content="Deselect all"
+                        Command="{Binding DeselectAll}" />
+            </StackPanel>
+            
+            <ListView ItemsSource="{Binding Names}"
+                      Grid.Row="1"
+                      SelectionMode="Single">
+			    <ListView.ItemTemplate>
+				    <DataTemplate>
+					    <TextBlock Text="{Binding}" />
+				    </DataTemplate>
+			    </ListView.ItemTemplate>
+		    </ListView>
+
+            <ListView ItemsSource="{Binding Names2}"
+                      Grid.Row="2"
+                      SelectionMode="Multiple">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+    </ScrollViewer>
+</Page>
